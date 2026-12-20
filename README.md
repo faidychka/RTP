@@ -1,10 +1,20 @@
-<p align="center"><img src="docs/logo.png" alt="RTP" width="320"></p>
+<div align="center">
 
-# RTP
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/logo-light.png">
+  <img src="docs/logo-dark.png" width="320" alt="RTP">
+</picture>
 
-Панель статистики трафика для [Remnawave](https://docs.rw). Показывает, кто, когда, через какие ноды и хосты качает, сколько уходит через обходы и какая скорость прямо сейчас.
+<h1>Статистика трафика для Remnawave</h1>
 
-Один бинарник на Go со встроенной базой SQLite. Docker, Postgres и `.env` не нужны. Из Remnawave панель только читает: ничего в ней не меняет и ставится рядом или на отдельный сервер.
+Кто, когда, через какие ноды и хосты качает, сколько уходит через обходы<br>
+и какая скорость прямо сейчас.
+
+<a href="#быстрый-запуск">Запуск</a> · <a href="#что-умеет">Функции</a> · <a href="#как-это-работает">Как работает</a> · <a href="#сколько-ест">Требования</a> · <a href="https://github.com/faidychka/RTP/releases/latest">Скачать</a>
+
+</div>
+
+Один бинарник на Go со встроенной базой SQLite. Docker, Postgres и `.env` не нужны. Из [Remnawave](https://docs.rw) панель только читает: ничего в ней не меняет и ставится рядом или на отдельный сервер.
 
 ![Обзор](docs/overview.jpg)
 
@@ -185,3 +195,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o rtp .
 Тесты: `go test .`. Посмотреть панель на выдуманных данных: `DEMO=1 go test -run TestDemo -timeout 0 .`, затем открой `http://localhost:8090`, пароль `demo`.
 
 Эмодзи и флаги загружаются с jsDelivr. Чтобы раздавать их со своего сервера, положи картинки из `emoji-datasource-apple` (`img/apple/64`) в `static/emoji` перед сборкой, убрав `-fe0f` из имён файлов. Картинки принадлежат Apple и в репозиторий не входят. Шрифты Unbounded и IBM Plex Mono распространяются по лицензии SIL OFL 1.1.
+
+## Лицензия
+
+Код распространяется по лицензии [MIT](LICENSE). На картинки Apple и шрифты она не действует, у них свои условия.
