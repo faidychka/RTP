@@ -1,0 +1,29 @@
+[Unit]
+Description=RTP, Remnawave traffic statistics panel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# One core at most and last in the queue, so that the neighbours on the server do not feel it.
+CPUQuota=100%
+Nice=10
+Environment=GOMEMLIMIT=600MiB
+ExecStart=/opt/rtp/rtp
+Environment=DATA_DIR=/var/lib/rtp
+Environment=ADDR=127.0.0.1:8090
+User=rtp
+StateDirectory=rtp
+StateDirectoryMode=0700
+UMask=0077
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

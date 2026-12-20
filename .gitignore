@@ -1,0 +1,9 @@
+/data/
+/backups/
+/dist/
+/rtp
+/rtp.exe
+/deploy/rtp
+/deploy/private/
+/static/emoji/
+.claude/

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RTP · статистика трафика</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="remna.css">
+<script src="look.js"></script>
+</head>
+<body>
+<form id="login" hidden>
+  <img src="logo.png" alt="RTP" width="180">
+  <h1>Статистика трафика</h1>
+  <label class="field">Пароль<input id="pw" class="in mono" type="password" autocomplete="current-password" required></label>
+  <button class="primary">Войти</button>
+  <p id="login-err" class="err" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <div class="topbar"><div>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i></button>
+    <a href="#overview" class="logo"><img src="logo.png" alt="RTP, на главную"></a>
+    <div id="state"></div>
+    <button class="icon" id="swap" aria-label="Сменить дизайн" data-tip="Сменить дизайн"><span class="msi" aria-hidden="true">🎨</span></button>
+  </div></div>
+  <nav class="dock" aria-label="Разделы"><div class="dock-in" id="nav"></div></nav>
+  <main>
+    <div class="section-head"><h1 id="title"></h1><div id="ranges" role="group" aria-label="Период"></div></div>
+    <div id="notice"></div>
+    <div id="page"></div>
+  </main>
+</div>
+
+<dialog id="dlg" aria-label="Подробности"></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<script src="apple-emoji.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
